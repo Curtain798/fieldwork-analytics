@@ -2,7 +2,11 @@
 
 [中文指南](README.zh-CN.md)
 
-Why did conversion fall from **45% to 21%** when both customer segments improved? Run a six-row example, open the report, then check the answer against the underlying SQL. Two more tools explore booking risk and stock price–volume relationships. Each tool accepts CSV files and runs offline.
+Explore PDFs, conversion funnels, flight booking risk and stock price–volume relationships using local, reproducible tools.
+
+**[PDF Atlas](pdf-atlas/) turns a PDF into source-linked charts and explanations.** Open its local upload page, select a report and follow a plotted value back to its original cell or sentence. [中文使用指南](pdf-atlas/README.zh-CN.md)
+
+Why did conversion fall from **45% to 21%** when both customer segments improved? The six-row Funnel Audit example below lets you check the answer against the underlying SQL.
 
 ![Example outputs showing conversion-rate decomposition, stock price and volume analysis, and airline booking risk](docs/preview.png)
 
@@ -22,6 +26,7 @@ Open `build/funnel-audit/report.html`. Returning visitors converted at 80% befor
 
 | Tool | Question | What you get |
 | --- | --- | --- |
+| [PDF Atlas](pdf-atlas/) · Python | Which numbers in a PDF can be compared, and how does its author explain the changes? | A local upload app, source-linked charts, an author-claim map, numeric CSV and JSON evidence |
 | [Funnel Audit](funnel-audit/) · Python + SQLite | Which segments explain a change in conversion? | A contribution table, a report, JSON evidence for an analyst or agent, and SQL to rerun against the saved database |
 | [Seat Risk](seat-risk/) · Python | How many bookings maximize expected contribution under a limit on the chance of denying boarding? | A comparison of feasible booking limits, the chance of any denial, expected passengers bumped, and the effect of changing costs |
 | [Volume Atlas](volume-atlas/) · R | How does the relationship between trading volume and daily returns change across price levels and time? | Rolling correlations, six price tiers, three volume bands, a heatmap and four CSV tables |

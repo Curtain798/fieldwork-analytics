@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fieldwork-pdf-atlas"
+version = "0.1.0"
+description = "A local PDF analysis agent that links charts and text relationships to the source evidence."
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["pdfplumber>=0.11.9,<0.12"]
+readme = "README.md"
+
+[project.optional-dependencies]
+test = ["reportlab>=4,<5", "pypdf>=5,<7", "cryptography>=43"]
+
+[project.scripts]
+pdf-atlas = "pdfatlas.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/Curtain798/fieldwork-analytics"
+Documentation = "https://github.com/Curtain798/fieldwork-analytics/tree/main/pdf-atlas"
+
+[tool.setuptools]
+packages = ["pdfatlas"]

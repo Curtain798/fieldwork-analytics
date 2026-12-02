@@ -1,0 +1,50 @@
+name: PDF Atlas
+on:
+  push:
+    paths:
+      - "pdf-atlas/**"
+      - ".github/workflows/pdf-atlas.yml"
+  pull_request:
+    paths:
+      - "pdf-atlas/**"
+      - ".github/workflows/pdf-atlas.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: pdf-atlas
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pdf-atlas/pyproject.toml
+      - name: Install parser and test fixtures
+        run: python -m pip install '.[test]'
+      - name: Enable real English OCR for scan tests
+        run: |
+          if ! command -v tesseract >/dev/null || ! tesseract --list-langs | grep -qx eng; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y tesseract-ocr tesseract-ocr-eng
+          fi
+          tesseract --list-langs | grep -qx eng
+      - name: Check extraction, evidence, visualization and local upload
+        run: python -m unittest discover -s tests -v
+      - name: Rebuild the sample report
+        run: python -m pdfatlas examples/quarterly-brief.pdf --out build/quarterly --language zh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-atlas-quarterly-example
+          path: pdf-atlas/build/quarterly/
+          if-no-files-found: error
+          retention-days: 30
