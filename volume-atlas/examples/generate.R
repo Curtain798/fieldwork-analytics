@@ -1,0 +1,12 @@
+# Deterministic teaching series. All formulae and dates below are synthetic.
+script_path <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
+output <- file.path(dirname(normalizePath(script_path)), "market.csv")
+days <- seq(as.Date("2023-01-02"), by = "day", length.out = 550)
+days <- head(days[as.integer(format(days, "%u")) <= 5L], 361)
+i <- seq_along(days)
+cycle <- sin(i * 0.17) + 0.45 * sin(i * 0.071 + 1)
+volume <- round(110000 * exp(0.46 * cycle + 0.25 * cos(i * 1.71)))
+amplitude <- exp(0.55 * cycle * sin(i * 0.019))
+returns <- 0.0007 + 0.010 * sin(i * 1.27) * amplitude + 0.004 * sin(i * 0.09)
+close <- round(54 * exp(cumsum(returns)), 4)
+write.csv(data.frame(date = days, close, volume), output, row.names = FALSE)

@@ -1,0 +1,5 @@
+scenario,capacity,show_probability,ticket_revenue,bump_cost
+Leisure service / baseline,152,0.915,900,2800
+Leisure service / higher turnout,152,0.950,900,2800
+Regional service / baseline,74,0.880,18,120
+Regional service / costly disruption,74,0.880,18,6000

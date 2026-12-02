@@ -1,0 +1,7 @@
+row_id,period,segment,visitors,conversions
+b01,before,Returning,60,48
+b02,before,Returning,40,32
+b03,before,New,100,10
+a01,after,Returning,20,18
+a02,after,New,100,14
+a03,after,New,80,10
